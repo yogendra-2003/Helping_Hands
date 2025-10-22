@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    padding: 10px 20px;
+    background-color: #03124F;
+    color: white;
+    z-index: 999;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+.logo img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 25px;
+}
+.nav-list li a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+}
+.nav-list li a:hover {
+    color: grey;
+}
+
+.rightnav {
+    text-align: right;
+}
+.rightnav .btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    margin-left: 10px;
+    border-radius: 5px;
+}
+
+/* Page Content */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f5ff;
+    color: #000;
+}
+
+/* Admin Dashboard Content Container */
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+/* Section Titles */
+.section h2 {
+    margin-bottom: 10px;
+    color: #03124F;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 5px;
+}
+
+/* Entries */
+.entry {
+    margin: 10px 0;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: #f9f9ff;
+    font-size: 14px;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 20px;
+    margin: 7px 0;
+    border: 2px solid white;
+    border-radius: 8px;
+    background: #0e3bee;
+    color: white;
+    cursor: pointer;
+}
+
+.btn:hover,
+.btn-sm:hover {
+    background-color: #0a2fb2;
+    color: white;
+}
+
+.left-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+    background-color: #03124F;
+    color: white;
+}

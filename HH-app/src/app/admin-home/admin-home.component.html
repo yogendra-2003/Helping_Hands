@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Helping Hands - Admin Dashboard</title>
+  <link rel="stylesheet" href="/style_adminHome.css">
+  <script>
+    function date() {
+      const date = new Date();
+      const time = date.toLocaleTimeString();
+      document.getElementById("date").innerHTML = time;
+    }
+    setInterval(date, 1000);
+    document.addEventListener("DOMContentLoaded", date);
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: url('../assets/images/image4.jpg') center/cover no-repeat;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #03124F;
+      padding: 10px 20px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo img {
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .nav-list li a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-list li a:hover {
+      color: lightgray;
+    }
+
+    .rightnav {
+      text-align: right;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      margin-left: 10px;
+      border-radius: 5px;
+      background-color: #0e3bee;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background-color: #0a2fb2;
+    }
+
+    .left-bar {
+      width: 20%;
+      height: 700px;
+      float: left;
+      background-color: #03124F;
+      color: white;
+      opacity: 0.9;
+      padding: 20px;
+    }
+
+    .left-bar form input,
+    .left-bar form select {
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+      font-size: 13px;
+      border-radius: 4px;
+      border: none;
+    }
+
+    .left-bar form button,
+    .left-bar form input[type="submit"],
+    .left-bar form input[type="button"] {
+      background-color: #0e3bee;
+      color: white;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .right-bar {
+      width: 15%;
+      height: 700px;
+      float: right;
+      background-color: #03124F;
+      opacity: 0.9;
+      color: white;
+      padding: 10px;
+    }
+
+    .right-bar .chat-box {
+      background-color: white;
+      height: 300px;
+      margin: 10px auto;
+      padding: 10px;
+    }
+
+    .container {
+      margin: 0 auto;
+      width: 65%;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .entry {
+      padding: 10px;
+      background-color: #f0f4ff;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: #ccc;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="../assets/images/Helping hands logo.png" alt="Logo">
+    </div>
+    <ul class="nav-list">
+      <li><a href="/adminHome"><u>Manage User</u></a></li>
+      <li><a href="/managePost">Manage Post</a></li>
+      <li><a href="/Web%20project/Manage Need.html">Manage Event</a></li>
+    </ul>
+    <div class="rightnav">
+      <p style="color: #fff;">{{user}}</p>
+      <button class="btn-sm" (click)="logout()" appHighlight>Logout</button>
+    </div>
+  </nav>
+
+  <!-- Left Sidebar -->
+  <div class="left-bar">
+    <form #form="ngForm" (ngSubmit)="delete(form)">
+      <input type="text" placeholder="User Email" name="email" ngModel #email="ngModel">
+      <button>Search</button>
+
+      <label for="type">Category:</label>
+      <select id="type" name="type" ngModel #type="ngModel" required>
+        <option value="needy">Needy</option>
+        <option value="helper">Helper</option>
+      </select>
+
+      <label for="amount">Amount:</label>
+      <input type="text" id="amount" ngModel name="amount" #amount="ngModel">
+
+      <input type="submit" value="Delete">
+      <input type="button" value="Recharge" (click)="recharge(form)">
+      <br><br>
+      {{msg1}}
+    </form>
+  </div>
+
+  <!-- Right Sidebar -->
+  <div class="right-bar">
+    <h1 style="font-size: 16px; text-align: center;">Chat Box</h1>
+    <div class="chat-box"></div>
+    <form class="form2" name="form2" method="get">
+      <input type="text" placeholder="Email..." style="width: 100%; margin-bottom: 5px;">
+      <input type="text" placeholder="Chat..." style="width: 100%; font-size: 12px;">
+      <button style="width: 100%; font-size: 12px;">Post</button>
+    </form>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div *ngFor="let needy of needys" class="entry">
+      <p><strong>Organization:</strong> {{ needy.oname }} | <strong>Email:</strong> {{ needy.email }} | <strong>Amount:</strong> {{ needy.amount }}</p>
+    </div>
+
+    <div *ngFor="let helper of helpers" class="entry">
+      <p><strong>Name:</strong> {{ helper.fname }} | <strong>Email:</strong> {{ helper.email }} | <strong>Amount:</strong> {{ helper.amount }}</p>
+    </div>
+  </div>
+
+</body>
+
+</html>

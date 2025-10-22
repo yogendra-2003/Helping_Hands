@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+ 
+<head>
+    <title>Simple web page Template</title>
+    <link rel="stylesheet" href="/Helper_home_style.css">
+    <style>
+        form {
+            padding: 20px;
+        }
+        form input {
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+        form select {
+            font-size: 12px;
+            margin-bottom: 17px;
+	    
+        }
+        body{
+    background-position: 0px -100px;
+    background: url('../assets/images/image4.jpg') center/cover no-repeat;
+    background-color: rgba(0, 0, 0, 0.5); /* Background overlay */
+}
+    </style>
+</head>
+ 
+<body>
+    <nav class="navbar background">
+        <div class="logo">
+            <img src= "../assets/images/Helping hands logo.png"
+                 style="height: 50px;"
+                 alt="Logo">
+        </div>
+        <ul class="nav-list">
+            <li><a href="/helperHome.html"><u>Posts</u></a></li>
+	    <li><a href="/Web%20project/createEvent.html">Create Event</a></li>
+	    <li><a href="/Web%20project/aboutUs.html">Submit Report</a></li>
+        </ul>
+        <div class="rightnav">
+            <p style="color: #fff;">{{user}}</p>
+            <p style="color: #fff;">Balance: {{balance | dollarPipe}}</p>
+            <button class="btn btn-sm" (click) = "logout()" appHighlight>Logout</button>
+        </div>
+    </nav>
+        <div>
+        <div class="left-bar" style="width: 20%; height: 700px; float:left;background-position: 0px -100px; background:#03124F;opacity:0.8;"> 
+        <form method="get" name="f1"> 
+		<div>
+		<input type="text" placeholder="Organization Name">
+		<button>search</button>
+		</div>
+        <label for="type" style="color: #fff;">Category:&nbsp;</label>
+        <select id="type" name="type"  required>
+            <option value="oldage home">Oldage Home</option>
+            <option value="orphanage">Orphanage</option>
+            <option value="specially abled school">Specially abled school</option>
+	    <option value="isaster relief organization">Disaster relief</option>
+	    <option value="other">Other</option>
+        </select>
+        <label for="Urgency" style="color: white;">Urgency: &nbsp;</label>
+        <select id="type1" name="type1"   required>
+            <option value="Regular">Regular</option>
+            <option value="Quick">Quick</option>
+            <option value="Immediate">Immediate &nbsp;&nbsp;</option>
+        </select> <br>
+        <label for="date" style="color: #fff;">Date: &nbsp;&nbsp;</label>
+        <input type="date" id="date" name="date" required>
+        </form>
+        </div>  
+        
+        <div style="width: 15%; height: 700px; float:right;background-position: 0px -100px; background:#03124F;opacity:0.8;">  
+            <h1 style="color: #c7c2c2; font-size: 18px;text-align: center;">Chat Box</h1>
+            <div style="width:80%; height: 300px; background-color: #fff; margin: auto;">
+            
+            </div>
+            <form class="form2" name="form2" method="get">
+            <input type="text" placeholder="Organization Name" style="margin-bottom: 5px;">
+            <div>
+            <input type="text" placeholder="Chat..." style="font-size: 10.7px;">
+		    <button style="font-size: 10.2px;">post</button>
+            </div>
+            </form>
+        </div>  
+        
+        <div style="background: #fff; ;">
+            <form style="background: #fff;" #form="ngForm">
+    
+            <div *ngFor="let post of posts">
+              <!--<img [src]="game.imageUrl" alt="Game Image">-->
+              <div>
+                <h2>{{ post.oname }}</h2>
+                <p> {{post.email}}</p>
+                <h3>{{ post.pname }}</h3>
+                <p>phone: {{post.phone}}</p>
+                
+                <p style="float: right;">
+                    <input type="text" name="amount" [value]="defaultValue" ngModel #amount="ngModel">
+                    <button style="font-size: 15px; float: right;" (click)="update(post.email,form)" >Donate</button>
+                </p>
+                <p style="font-size: 20px;">description: {{ post.description }}</p>
+                <hr/>
+              </div>
+            </div>
+        </form>
+        </div>
+    </div>
+        
+          
+
+</body>
+ 
+</html>
